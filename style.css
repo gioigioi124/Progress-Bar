@@ -1,0 +1,85 @@
+:root {
+  --progress-fill: #5656fa;
+  --progress-empty: #ccc;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: lexend, Arial, Helvetica, sans-serif;
+}
+h1 {
+  background-color: yellowgreen;
+  text-align: center;
+  max-width: 80vw;
+  border-radius: 5px;
+  color: rgb(152, 0, 0);
+  margin: 0 auto 50px;
+}
+.progress-wraprer {
+  display: flex;
+  justify-content: space-between;
+  width: 450px;
+  max-width: 100%;
+  margin: 0 auto 30px;
+  position: relative;
+}
+.progress-wraprer::before {
+  content: "";
+  background-color: var(--progress-empty);
+  height: 4px;
+  width: 100%;
+  z-index: -1;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.progress {
+  background-color: var(--progress-fill);
+  height: 4px;
+  width: 0%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+  transition: width 0.2s;
+}
+.step {
+  background-color: #fff;
+  color: var(--progress-empty);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  border: 3px solid var(--progress-empty);
+  transition: border 0.1s;
+}
+.step.active {
+  color: var(--progress-fill);
+  border: 3px solid var(--progress-fill);
+  transition: border 0.1s 0.2s, color 0.1s 0.3s;
+}
+.btn-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.btn {
+  background-color: var(--progress-fill);
+  color: #fff;
+  padding: 8px 30px;
+  border-radius: 6px;
+  margin: 5px;
+  cursor: pointer;
+}
+.btn:active {
+  transform: scale(0.9);
+  opacity: 0.8;
+}
+.btn:disabled {
+  background-color: var(--progress-empty);
+  cursor: not-allowed;
+  transform: scale(1);
+  opacity: 1;
+}
